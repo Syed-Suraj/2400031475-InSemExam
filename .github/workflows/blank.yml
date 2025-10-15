@@ -1,0 +1,43 @@
+import React, { useState } from "react";
+
+export default function Calendar() {
+  const [d, setD] = useState("");
+  const ev = {
+    "2025-10-10": "Meeting",
+    "2025-10-12": "Exam",
+    "2025-10-15": "Birthday",
+  };
+
+  return (
+    <div style={{ textAlign: "center" }}>
+      <h3>October 2025</h3>
+      <div
+        style={{
+          border: "2px solid black",
+          display: "inline-block",
+          padding: 10,
+          borderRadius: 10,
+        }}
+      >
+        {[...Array(31)].map((_, i) => {
+          const date = `2025-10-${String(i + 1).padStart(2, "0")}`;
+          return (
+            <button
+              key={i}
+              onClick={() => setD(date)}
+              style={{
+                margin: 3,
+                background: d === date ? "green" : "#ddd",
+                border: "1px solid gray",
+                borderRadius: 5,
+              }}
+            >
+              {i + 1}
+            </button>
+          );
+        })}
+      </div>
+      <p>{d ? ev[d] || "No Event" : "Select a Date"}</p>
+    </div>
+  );
+}
